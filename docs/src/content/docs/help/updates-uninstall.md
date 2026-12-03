@@ -1,74 +1,33 @@
 ---
 title: Updates and Uninstall
-description: Upgrade the Wakezilla executable and remove its system services safely.
+description: Update Wakezilla and its system services, or remove them while keeping your data.
 ---
 
-## Check for updates
+## Update Wakezilla
 
-Most interactive commands check GitHub Releases at startup and print a warning when a newer version exists. Disable that request for offline or scripted use:
+If you used the [release installer](/docs/getting-started/installation/), run it again as the same user to refresh the CLI and desktop app. For Homebrew, run `brew upgrade wakezilla`. For Cargo, run `cargo install wakezilla`.
 
-```sh
-wakezilla --no-update-check proxy-server
-```
+The CLI also supports `wakezilla update` and `wakezilla update --version <version>` (omit the leading `v`). It verifies the release checksum and updates the running executable and any packaged tray helper beside it.
 
-Services installed by `wakezilla setup` disable the automatic check.
+## Refresh installed services
 
-## Install the latest release
+Services run protected copies. After updating, rerun setup **for each installed mode**, using its existing port. On Unix, for a proxy using the default port:
 
 ```sh
-wakezilla update
+sudo "$(command -v wakezilla)" setup --mode proxy --port 3000 --yes
 ```
 
-The updater downloads the archive and `SHA256SUMS`, verifies the selected asset, extracts it to a temporary directory, and replaces the executable that started the command.
+For a client, use `--mode client --port 3001` (or its configured port). Rerunning setup without `--key` preserves an existing client key. On Windows, use the same arguments with `wakezilla setup` in an administrator PowerShell.
 
-If that executable is in a protected directory such as `/usr/local/bin`, run the update with suitable privileges.
+## Remove Wakezilla
 
-## Install a specific release
+1. Remove installed services. On Unix, run `sudo "$(command -v wakezilla)" uninstall`. On Windows, run `wakezilla uninstall` as administrator. This removes both service roles if present and their setup-managed Windows firewall rules.
+2. Remove the user installation using the method below.
+3. Configuration, machine data and logs stay on disk. See [Storage and Backups](/docs/reference/storage/) before deleting them.
 
-```sh
-wakezilla update --version 0.2.11
-```
-
-Do not include the leading `v`.
-
-## Refresh system-service copies
-
-System services run protected copies created by setup. After updating the command-line executable, rerun setup for each installed service:
-
-```sh
-sudo wakezilla setup --mode proxy --port 3000 --yes
-sudo wakezilla setup --mode client --port 3001 --yes
-```
-
-Use an elevated PowerShell without `sudo` on Windows.
-
-Rerunning client setup without `--key` preserves an existing secure shutdown key. To replace it, open **Set up client** in the machine's details, choose **Set up client again**, confirm **Generate new key**, and run the newly generated command instead.
-
-## Remove system services
-
-```sh
-sudo wakezilla uninstall
-```
-
-This removes both proxy and client services when present. On Windows it also removes the inbound firewall rules created by setup.
-
-The command intentionally preserves:
-
-- `config.toml`;
-- `machines.json`;
-- `access_history.json`;
-- service log files;
-- the user-installed Wakezilla executable.
-
-See [Storage and Backups](/docs/reference/storage/) before deleting retained data.
-
-## Remove the executable
-
-Use the reverse of the installation method:
-
-- installation script: remove the binary from `$HOME/.local/bin` or the chosen `BIN_DIR`;
-- Homebrew: `brew uninstall wakezilla`;
-- Cargo: `cargo uninstall wakezilla`;
-- Windows installer: use **Installed apps** or its registered uninstaller.
-
-Run `wakezilla uninstall` first whenever system services are still installed.
+| Installation | Remove the user installation |
+| --- | --- |
+| Linux release script | Remove `wakezilla` and, if present, `wakezilla-tray` from your install directory (default `~/.local/bin`). For a desktop install, also remove its Wakezilla launcher and tray startup entry. |
+| macOS release script | Quit the tray and remove its login agent `~/Library/LaunchAgents/dev.wakezilla.tray.plist`, `~/Applications/Wakezilla.app`, and the `wakezilla` link in your install directory. |
+| Windows installer | Open **Settings** → **Apps** → **Installed apps** and uninstall Wakezilla. |
+| Homebrew or Cargo | Run `brew uninstall wakezilla` or `cargo uninstall wakezilla`. |

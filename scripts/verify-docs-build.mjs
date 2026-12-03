@@ -120,10 +120,6 @@ await assertExists(
 );
 
 const docsHome = await readFile('dist/docs/index.html', 'utf8');
-const quickStart = await readFile(
-  'dist/docs/getting-started/quick-start/index.html',
-  'utf8',
-);
 
 assert.match(
   docsHome,
@@ -135,37 +131,6 @@ assert.match(
   /<a href="\/" class="site-title/,
   'The documentation title must link back to the main website.',
 );
-assert.match(
-  quickStart,
-  /bidirectional/,
-  'The quick start must explain that proxy traffic is bidirectional.',
-);
-assert.match(
-  quickStart,
-  /60 minutes/,
-  'The quick start must describe the 60-minute inactivity period.',
-);
-assert.match(
-  quickStart,
-  /wakezilla setup/,
-  'The quick start must lead with the interactive setup wizard.',
-);
-assert.match(
-  quickStart,
-  /Headless servers do not show a tray icon/,
-  'The quick start must explain when the tray icon is unavailable.',
-);
-assert.match(
-  new JSDOM(quickStart).window.document.body.textContent,
-  /same-origin \/api requests/,
-  'The quick start must describe the current same-origin dashboard API.',
-);
-assert.match(
-  quickStart,
-  /href="\/docs\/help\/known-limitations\/"/,
-  'The quick start must link to server configuration caveats.',
-);
-
 const screenshotNames = [
   'dashboard-overview',
   'dashboard-add-machine',
@@ -196,45 +161,26 @@ for (const name of screenshotNames) {
   screenshots.set(`/docs/images/${name}.webp`, optimized);
 }
 
+// Check the steps and defaults that a new user will encounter in the release.
 const currentGuideChecks = [
-  [
-    'guides/web-dashboard',
-    [
-      'Find on network',
-      'Find devices',
-      'Add service',
-      'Client settings',
-      'Inactivity (minutes)',
-      'Set up client',
-      'Access history',
-      'Activity',
-    ],
-  ],
-  [
-    'getting-started/quick-start',
-    [
-      'Set up your machine',
-      'Set up the client',
-      'Client configured',
-      'Inactivity (minutes)',
-    ],
-  ],
-  [
-    'guides/secure-shutdown',
-    ['Set up client again', 'Generate new key', 'Shut down machine'],
-  ],
-  [
-    'guides/network-scanner',
-    ['Find on network', 'Automatic selection', 'Find devices'],
-  ],
+  ['getting-started/quick-start', [
+    'Set up my first machine', 'Add manually', 'Save and install client',
+    'Open machine dashboard', 'Add service', 'Save service', 'wakezilla setup',
+    'Automatic shutdown starts disabled',
+  ]],
+  ['getting-started/how-it-works', ['TCP stream in both directions']],
+  ['help/known-limitations', ['relative /api URLs']],
+  ['guides/web-dashboard', ['All services', 'Services', 'Activity', 'Settings']],
+  ['guides/secure-shutdown', ['Check connection', 'Set up client again', 'Generate new key']],
+  ['guides/network-scanner', ['Find machines', 'Automatic selection', 'Add manually']],
 ];
 for (const [page, labels] of currentGuideChecks) {
   const html = await readFile(path.join(docsRoot, page, 'index.html'), 'utf8');
-  const text = new JSDOM(html).window.document.body.textContent;
+  const text = new JSDOM(html).window.document.querySelector('main').textContent;
   for (const label of labels) {
     assert.ok(
       text.includes(label),
-      `${page} must describe the current ${label} control.`,
+      `${page} must document ${label}.`,
     );
   }
 }

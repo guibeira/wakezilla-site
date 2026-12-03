@@ -35,9 +35,9 @@ export default defineConfig({
           label: 'Start Here',
           items: [
             { label: 'Introduction', slug: '' },
-            { label: 'How Wakezilla Works', slug: 'getting-started/how-it-works' },
             { label: 'Installation', slug: 'getting-started/installation' },
             { label: 'Quick Start', slug: 'getting-started/quick-start' },
+            { label: 'How Wakezilla Works', slug: 'getting-started/how-it-works' },
           ],
         },
         {

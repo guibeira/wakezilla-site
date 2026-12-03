@@ -9,6 +9,8 @@ Foreground Wakezilla commands write structured logs to the terminal. The default
 RUST_LOG=debug wakezilla --no-update-check proxy-server
 ```
 
+On Windows and macOS client desktops, choose **View this PC** from the tray to search the local service logs by text or date.
+
 ## Installed services
 
 Use Wakezilla's cross-platform command first:
@@ -18,7 +20,7 @@ wakezilla service logs --mode proxy
 wakezilla service logs --mode client --follow --lines 100
 ```
 
-Run it with `sudo` on Linux or macOS and from an elevated PowerShell on Windows.
+On Unix, prefix the arguments with `sudo "$(command -v wakezilla)"` in place of `wakezilla`. On Windows, use an administrator PowerShell.
 
 | Platform | Source or location |
 | --- | --- |

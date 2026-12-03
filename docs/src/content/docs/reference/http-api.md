@@ -19,7 +19,7 @@ The proxy API has no user authentication and includes state-changing wake, delet
   "description": "Living room server",
   "turn_off_port": 3001,
   "can_be_turned_off": true,
-  "inactivity_period": 60,
+  "inactivity_period": 0,
   "port_forwards": [
     {
       "name": "media",
@@ -36,13 +36,20 @@ IPv4 addresses and MAC addresses are validated when a machine is created. Port v
 
 | Method | Path | Result |
 | --- | --- | --- |
+| `GET`, `PUT` | `/api/onboarding` | Read or update dashboard setup progress |
+| `POST` | `/api/onboarding/machines` | Register a machine with automatic shutdown initially disabled |
 | `GET` | `/api/interfaces` | List usable network interfaces |
 | `GET` | `/api/scan?interface=<name>` | Scan a selected or automatically detected LAN interface |
 | `GET` | `/api/machines` | List registered machines, newest first |
 | `POST` | `/api/machines` | Register a machine |
 | `GET` | `/api/machines/:mac` | Return one machine |
 | `PUT` | `/api/machines/:mac` | Replace a machine and restart its forwarders |
-| `GET` | `/api/machines/:mac/access-history` | Return timestamps for each configured forward |
+| `POST` | `/api/machines/:mac/services` | Add a forwarded service |
+| `PUT`, `DELETE` | `/api/machines/:mac/services/:port` | Edit or remove a service by local port |
+| `POST`, `GET` | `/api/machines/:mac/service-scans` | Start discovery or read the latest scan |
+| `GET` | `/api/service-scans/:id` | View scan progress and results |
+| `POST` | `/api/service-scans/:id/cancel`, `/api/service-scans/:id/import` | Cancel a scan or import selected services |
+| `GET` | `/api/machines/:mac/access-history` | Return timestamps and recorded source IPs for each configured forward |
 | `POST` | `/api/machines/:mac/wake` | Send the configured Wake-on-LAN packets |
 | `POST` | `/api/machines/:mac/remote-turn-off` | Ask the target-side client to enter its platform power state |
 | `GET` | `/api/machines/:mac/is-on` | Check the Wakezilla client health endpoint |
@@ -75,7 +82,8 @@ The response groups accepted proxy connections by configured forward:
       "name": "media",
       "local_port": 8096,
       "target_port": 8096,
-      "timestamps": [1720981200000]
+      "timestamps": [1720981200000],
+      "visits": [{ "timestamp_ms": 1720981200000, "client_ip": "192.168.1.12" }]
     }
   ]
 }

@@ -58,11 +58,7 @@ wakezilla proxy-server
 wakezilla client-server
 ```
 
-The proxy and client use ports `3000` and `3001` by default. Configure different ports through `config.toml` or `WAKEZILLA__SERVER__PROXY_PORT` and `WAKEZILLA__SERVER__CLIENT_PORT`.
-
-:::caution
-The current CLI displays `--port` for both server commands, but those arguments are not applied by the command dispatcher. Use the configuration file or environment variables until this limitation is resolved.
-:::
+The default proxy and client ports are `3000` and `3001`. For a foreground proxy, use `wakezilla proxy-server --port 3100`. For a foreground client on Unix, use `WAKEZILLA__SERVER__CLIENT_PORT=3101 wakezilla client-server`. In v0.2.17, the client ignores its foreground `--port` argument. Both servers also accept a port from [config.toml](/docs/reference/configuration/).
 
 ## `tui`
 
@@ -87,35 +83,27 @@ wakezilla setup [--mode proxy|client] [--port <PORT>] [--key <KEY>] [-y|--yes]
 
 Providing both `--mode` and `--port` skips the interactive selector. Elevated privileges are required.
 
-The proxy dashboard generates the recommended client command after a remote-power machine is registered:
-
-```sh
-sudo wakezilla setup --mode client --port 3001 --key <generated-key> --yes
-```
-
-The key must be URL-safe base64 that decodes to exactly 32 bytes. Treat the complete command as a secret. On Windows, run it from an Administrator terminal without `sudo`.
-
-See [Secure Shutdown](/docs/guides/secure-shutdown/) for the pairing and rotation workflow.
+For a paired client, run the setup command supplied by the dashboard on the target. It includes a private 32-byte key. See [Secure Shutdown](/docs/guides/secure-shutdown/).
 
 ## `service`
 
 ```sh
-wakezilla service <start|stop|restart|status|logs> [options]
+wakezilla service <action> [options]
 ```
 
 | Option | Applies to | Effect |
 | --- | --- | --- |
-| `--mode proxy|client` | every action | Select a service without the interactive picker |
+| `--mode proxy\|client` | every action | Select a service without the interactive picker |
 | `-f, --follow` | `logs` | Continue streaming new log entries |
 | `-n, --lines <COUNT>` | `logs` | Show a number of trailing lines; default `50` |
 
-See [System Services](/docs/guides/system-services/) and [Logs](/docs/help/logs/).
+Actions are `start`, `stop`, `restart`, `enable-startup`, `disable-startup`, `status`, and `logs`. See [System Services](/docs/guides/system-services/) and [Logs](/docs/help/logs/).
 
 ## `update`
 
 ```sh
 wakezilla update
-wakezilla update --version 0.2.11
+wakezilla update --version <version>
 ```
 
 Omit `--version` for the latest release. Version values do not include the leading `v`.

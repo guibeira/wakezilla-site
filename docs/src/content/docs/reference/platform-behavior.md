@@ -14,7 +14,8 @@ Wakezilla supports Linux, macOS, and Windows, but operating-system integrations 
 | Network scanner | Yes, raw-socket permission required | Yes, raw-socket permission required | No |
 | Service manager | systemd | launchd LaunchDaemon | Windows Service Manager |
 | Setup-managed firewall | No | No | Inbound TCP rule |
-| Desktop tray | GNU desktop builds | Menu-bar application | System tray application |
+| Desktop tray | GTK 3 and AppIndicator | Menu-bar application | System tray application |
+| Native client details window | Source build with `client-window` | Yes | Yes |
 | Inactivity power action | Suspend, then shutdown fallback | Shut down | Hibernate |
 
 ## Remote power behavior
