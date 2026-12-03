@@ -9,7 +9,10 @@ Foreground Wakezilla commands write structured logs to the terminal. The default
 RUST_LOG=debug wakezilla --no-update-check proxy-server
 ```
 
-On Windows and macOS client desktops, choose **View this PC** from the tray to search the local service logs by text or date.
+On a desktop with the client service installed, choose **Client** → **Logs** from the tray.
+
+- On **Linux** with the release package, the tray opens the last 100 client log lines in a terminal. To search by date and text, run `sudo journalctl -u wakezilla-client --since today --grep 'error'`.
+- On **Windows**, **macOS**, or **Linux built with `client-window`**, the tray opens the logs in **View this PC**. Use the text search or the date filter there.
 
 ## Installed services
 
