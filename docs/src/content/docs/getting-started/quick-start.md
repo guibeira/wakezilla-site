@@ -21,7 +21,7 @@ Select **Proxy server**, accept port `3000`, and confirm. Open `http://localhost
 
 1. Choose **Set up my first machine** → **Add manually**. Enter the target's name, IPv4 address, and MAC address. Under **Client connection**, keep port `3001`.
 2. Choose **Save and install client**. Select the target OS. Run the two commands shown **on the target**. The second command contains a private pairing key. On Windows, use an administrator PowerShell and open a fresh one after installation.
-3. If the generated Unix command reports `sudo: wakezilla: command not found`, replace just `sudo wakezilla` with `sudo "$HOME/.local/bin/wakezilla"` and keep all its arguments. Leave the browser open until it says the machine **is connected**. The proxy needs to reach TCP `3001` on the target.
+3. If the generated Unix command reports `sudo: wakezilla: command not found`, first check that `wakezilla --version` works in your shell. If needed, add the install directory to your PATH. Then replace `sudo wakezilla` with `sudo "$(command -v wakezilla)"` and keep all the generated arguments. Leave the browser open until it says the machine **is connected**. The proxy needs to reach TCP `3001` on the target.
 
 <img src="/docs/images/dashboard-add-machine.webp" alt="First-machine form with the target name, IP and MAC address filled in" width="1200" height="800" loading="lazy" decoding="async" />
 

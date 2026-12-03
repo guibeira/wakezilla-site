@@ -53,7 +53,7 @@ Review that rule after installation and narrow its remote address scope when the
 
 ## Data protection
 
-The proxy's `machines.json` contains shutdown keys as well as internal IP addresses, MAC addresses, service ports, and machine descriptions. A paired client's `config.toml` contains its shutdown key. `access_history.json` reveals connection timing.
+The proxy's `machines.json` contains shutdown keys as well as internal IP addresses, MAC addresses, service ports, and machine descriptions. A paired client's `config.toml` contains its shutdown key. The proxy stores connection timestamps and recorded source IP addresses locally in `access_history.json`. Redact these details before sharing the file.
 
 Wakezilla restricts setup-managed configuration and machine database files to the service account where the platform permits it. Preserve those permissions, protect backups accordingly, and rotate the affected key if one of these files or a generated setup command is exposed.
 

@@ -7,7 +7,7 @@ description: Find the cause of installation, pairing, or forwarding failures.
 
 - **Missing `jq` or checksum tool** — Install the [prerequisites](/docs/getting-started/installation/) and run the installer again.
 - **GitHub API rate limit exceeded (HTTP 403)** — Wait for GitHub's rate limit to reset, then retry.
-- **Command not found** — On Unix, try `"$HOME/.local/bin/wakezilla" --version`. If it works, add that directory to your PATH. If only `sudo wakezilla` fails, use `sudo "$HOME/.local/bin/wakezilla" setup`. On Windows, open a new PowerShell window after installation.
+- **Command not found** — On Unix, add the install directory to your PATH (the installer defaults to `$HOME/.local/bin`) and check `wakezilla --version`. If only `sudo wakezilla` fails, use `sudo "$(command -v wakezilla)"` with the same arguments. On Windows, open a new PowerShell window after installation.
 
 ## The first connection fails
 

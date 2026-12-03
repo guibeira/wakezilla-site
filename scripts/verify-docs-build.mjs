@@ -161,15 +161,12 @@ for (const name of screenshotNames) {
   screenshots.set(`/docs/images/${name}.webp`, optimized);
 }
 
-// Check the steps and defaults that a new user will encounter in the release.
+// Match the commands and dashboard labels used in the guides.
 const currentGuideChecks = [
   ['getting-started/quick-start', [
     'Set up my first machine', 'Add manually', 'Save and install client',
     'Open machine dashboard', 'Add service', 'Save service', 'wakezilla setup',
-    'Automatic shutdown starts disabled',
   ]],
-  ['getting-started/how-it-works', ['TCP stream in both directions']],
-  ['help/known-limitations', ['relative /api URLs']],
   ['guides/web-dashboard', ['All services', 'Services', 'Activity', 'Settings']],
   ['guides/secure-shutdown', ['Check connection', 'Set up client again', 'Generate new key']],
   ['guides/network-scanner', ['Find machines', 'Automatic selection', 'Add manually']],

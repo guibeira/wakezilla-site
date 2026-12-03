@@ -29,5 +29,5 @@ For a client, use `--mode client --port 3001` (or its configured port). Rerunnin
 | --- | --- |
 | Linux release script | Remove `wakezilla` and, if present, `wakezilla-tray` from your install directory (default `~/.local/bin`). For a desktop install, also remove its Wakezilla launcher and tray startup entry. |
 | macOS release script | Quit the tray and remove its login agent `~/Library/LaunchAgents/dev.wakezilla.tray.plist`, `~/Applications/Wakezilla.app`, and the `wakezilla` link in your install directory. |
-| Windows installer | Open **Settings** → **Apps** → **Installed apps** and uninstall Wakezilla. |
+| Windows installer | Right-click the Wakezilla icon in the system tray and choose **Quit tray**. Then open **Settings** → **Apps** → **Installed apps** and uninstall Wakezilla. |
 | Homebrew or Cargo | Run `brew uninstall wakezilla` or `cargo uninstall wakezilla`. |
