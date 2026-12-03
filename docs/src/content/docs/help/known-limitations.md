@@ -1,63 +1,28 @@
 ---
 title: Known Limitations
-description: Current behavior that affects configuration, status, scanning, and inactivity handling.
+description: Deployment details for forwarding, remote power, and network discovery.
 ---
 
-This page records behavior in the current Wakezilla source so deployment instructions remain honest while the product evolves.
+## Client listener port
 
-## Server `--port` options are not applied
-
-`wakezilla proxy-server --port` and `wakezilla client-server --port` appear in command help, but the dispatcher currently starts both servers using `config.toml` or environment values.
-
-Use:
-
-```sh
-WAKEZILLA__SERVER__PROXY_PORT=3100 wakezilla proxy-server
-WAKEZILLA__SERVER__CLIENT_PORT=3101 wakezilla client-server
-```
+In v0.2.17, `client-server --port` accepts an argument but uses the configured port. For a foreground client on Unix, run `WAKEZILLA__SERVER__CLIENT_PORT=3101 wakezilla client-server`. For a service, use `setup --mode client --port 3101` with the pairing key supplied by the dashboard.
 
 ## Dashboard and API must share an origin
 
-The current dashboard uses relative `/api` URLs. A reverse proxy must serve the frontend and forward its API requests under the same origin. Serving only the static frontend files is not sufficient.
-
-Port `3000` remains the default for direct access. Older dashboard builds assumed this port explicitly; refresh the frontend when upgrading to the current interface.
-
-## Inactivity defaults differ by entry point
-
-The web interface and shared machine model default to `60` minutes. The backend fallback for an omitted or legacy `inactivity_period` field is currently `30` minutes.
-
-Always save an explicit value through **Client settings** in the machine window or through the API.
-
-## Client settings are collapsed during creation
-
-The creation form starts at `60` minutes. Expand **Client settings** to review or change **Inactivity (minutes)** before saving. A value of `0` disables automatic shutdown; it does not disable Wake-on-LAN or port forwarding.
-
-## Inactivity requires a port forward
-
-The current monitor registers a machine while starting one of its TCP forwarders. A machine with remote power enabled but no forward does not enter inactivity monitoring.
-
-The timer starts when the forwarder starts. It can therefore trigger even if no connection has ever reached that forwarder.
+The dashboard uses relative `/api` URLs. If you serve it through a reverse proxy, route the dashboard and API through the same host, scheme, and port.
 
 ## One remote power attempt per activity window
 
-After the inactivity window expires, Wakezilla marks the action as triggered before sending the HTTP request. It does not retry until another accepted proxy connection resets the machine's activity state.
+The inactivity timer starts when the first forward starts. After the timeout, the proxy makes one power request. A new accepted connection allows another attempt. See [Inactivity Timeout](/docs/configuration/inactivity-timeout/) before enabling it on long-running services.
 
 ## Wake wait is fixed
 
-An accepted forwarding connection uses a one-second probe, waits up to 60 seconds after sending Wake-on-LAN, and checks every two seconds. If the target service does not become reachable, Wakezilla drops the original connection. The caller must reconnect to try again.
-
-Several related configuration keys are declared but do not currently replace these fixed values. See [Configuration](/docs/reference/configuration/#declared-but-not-currently-applied).
-
-## Status checks the Wakezilla client
-
-Dashboard and TUI status call the client `/health` endpoint, using the configured remote power port or `3001`. They do not test general host reachability or a forwarded application port.
+After sending a wake packet, the forwarder checks the target service every two seconds for up to 60 seconds. Reconnect if the service takes longer. The related [configuration keys](/docs/reference/configuration/#declared-but-not-currently-applied) do not change this wait.
 
 ## Secure shutdown onboarding is web-only
 
-The web dashboard shows generated client commands, verifies the shared key, and hides its shutdown control until a new client is verified. The TUI does not display that onboarding state and can still ask the proxy to turn off a selected machine while setup is pending. A configured client can reject or fail the request, but a legacy client without a key can accept it and execute the shutdown action.
-
-Migrate legacy targets or restrict their client port at the network boundary before relying on the TUI's `t` action. Complete secure setup in the machine detail page first. This does not weaken a configured client's HMAC validation.
+Pair and verify new clients in the web dashboard. The TUI can request a shutdown while pairing is pending. A legacy client without a key can accept this request. [Pair legacy clients](/docs/guides/secure-shutdown/) before using the TUI power action.
 
 ## Windows network scanning
 
-Windows builds do not provide ARP scanning. Manual registration, Wake-on-LAN, forwarding, the client, services, TUI, tray, and updates remain supported.
+Windows proxies support manual machine registration. Built-in ARP discovery is available on Linux and macOS.

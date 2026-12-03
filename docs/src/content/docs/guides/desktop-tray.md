@@ -1,55 +1,20 @@
 ---
 title: Desktop Tray
-description: Open the dashboard and control installed services from the desktop menu.
+description: Open the proxy dashboard or manage a local Wakezilla client from the tray.
 ---
 
-Release builds for Linux GNU desktops, macOS, and Windows include desktop tray support. Start it with:
+On a desktop installation, use the Wakezilla icon in the system tray or macOS menu bar. If needed, start it with `wakezilla tray`. Headless servers can use the [service commands](/docs/guides/system-services/) instead.
 
-```sh
-wakezilla tray
-```
+## On the target PC
 
-Some Linux musl archives use a separate `wakezilla-tray` helper installed beside the main executable. The `wakezilla tray` command delegates to it automatically.
+On Windows and macOS, choose **View this PC** on a client-only installation. The window shows the local IP address, configured client port, service status, and whether a key is configured. You can copy the IP, start or stop the service, restart it, and change whether it starts at boot.
 
-## Menu actions
+Open the logs in the window to search messages or filter by date. These logs belong to the local client. For proxy activity, see [Logs](/docs/help/logs/).
 
-The tray menu can:
+## On the proxy
 
-- open the local dashboard;
-- copy the dashboard URL;
-- show whether proxy and client services are installed, running, or stopped;
-- start, stop, and restart either service;
-- open service logs;
-- check whether a newer release is available;
-- configure tray login startup and open the service setup wizard;
-- exit the tray process.
+Choose **Open dashboard** or **Copy dashboard URL**. Use the service menus for status, controls, and logs. **Configure startup** configures tray startup at desktop login and opens the service setup wizard. Quitting the tray leaves the services running.
 
-Service status refreshes periodically. Actions that change a service open an elevated command when the tray itself is not running with sufficient privileges.
+## Linux desktops
 
-## Configure startup
-
-Choose **Configure startup** to install tray autostart for the current graphical user and open `wakezilla setup` for boot-time proxy or client configuration.
-
-The tray and server services have different lifecycles:
-
-- the tray starts when the user signs in to the desktop;
-- proxy and client services start at system boot through `wakezilla setup`.
-
-## Linux dependencies
-
-Linux desktop builds require GTK 3 and AppIndicator libraries. Common development packages include:
-
-- Debian or Ubuntu: `libgtk-3-dev`, `libayatana-appindicator3-dev`;
-- Alpine: `gtk+3.0-dev`, `libayatana-appindicator-dev`, `pkgconf`.
-
-Installed release packages require the corresponding runtime libraries. Headless Linux and musl server deployments can continue using the main executable without the tray.
-
-## Dashboard URL
-
-The tray opens the local proxy URL derived from Wakezilla configuration. If the proxy service is not installed or running, the browser may open a page that cannot connect. Check **Proxy** status in the menu before opening it.
-
-## Related
-
-- [System Services](/docs/guides/system-services/)
-- [Logs](/docs/help/logs/)
-- [Platform Behavior](/docs/reference/platform-behavior/)
+Packaged Linux builds provide the tray menu. The native client window is available in a source build with `--features client-window`. The tray requires GTK 3 and AppIndicator runtime libraries. The server can run headless.

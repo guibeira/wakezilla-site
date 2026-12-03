@@ -8,12 +8,13 @@ Wakezilla persists machine configuration and access history as JSON files. Clien
 | File | Contents |
 | --- | --- |
 | `machines.json` | Machines, MAC and IP addresses, remote power settings, shutdown keys and verification state, inactivity periods, and port forwards |
-| `access_history.json` | Accepted connection timestamps grouped by machine and local port |
+| `access_history.json` | Accepted connection timestamps and recorded source IPs, grouped by machine and local port |
+| `machines.onboarding.json` | First-machine wizard progress, stored beside the machine database |
 | `config.toml` | Service settings and, on a paired client, `security.client_shutdown_key` |
 
 ## Foreground processes
 
-When you run `wakezilla proxy-server` without a generated system configuration, both files are relative to the directory from which Wakezilla starts.
+When you run `wakezilla proxy-server` without a generated system configuration, the data paths are relative to the directory from which Wakezilla starts.
 
 ```text
 ./machines.json
@@ -50,15 +51,15 @@ Backups of `machines.json` or a paired client's `config.toml` contain shutdown c
 :::
 
 1. Stop the proxy or system service so files do not change during the copy.
-2. Copy `config.toml`, `machines.json`, and `access_history.json` to the backup location.
+2. Copy `config.toml`, `machines.json`, `machines.onboarding.json` (if present), and `access_history.json` to the backup location.
 3. Start the proxy again.
 
 On Linux:
 
 ```sh
-sudo wakezilla service stop --mode proxy
+sudo "$(command -v wakezilla)" service stop --mode proxy
 sudo cp -a /etc/wakezilla/config.toml /var/lib/wakezilla /path/to/backup/
-sudo wakezilla service start --mode proxy
+sudo "$(command -v wakezilla)" service start --mode proxy
 ```
 
 ## Restore
